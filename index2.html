@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HTML is Not What You Think</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav class="navbar">
+    <span class="nav-logo">{ &lt;HTML /&gt; }</span>
+    <ul class="nav-links">
+      <li><a href="#truth">Truth</a></li>
+      <li><a href="#living">Living Std</a></li>
+      <li><a href="#hidden">Hidden Tags</a></li>
+      <li><a href="#attributes">Attributes</a></li>
+      <li><a href="#inputs">Inputs</a></li>
+      <li><a href="#quirks">Quirks</a></li>
+      <li><a href="#semantic">Semantic</a></li>
+      <li><a href="#webcomp">Web Comp</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO (Full First Page) ─── -->
+  <section class="hero" id="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">&lt;article&gt; — Deep Research Blog</div>
+      <h1 class="hero-title">
+        <span class="line1">HTML</span>
+        <span class="line2">is not what</span>
+        <span class="line3">you <em>think.</em></span>
+      </h1>
+      <p class="hero-sub">
+        Aap ne HTML sikhaa — lekin kya aapko pata hai ki yeh ek <strong>living standard</strong> hai jiske paas koi official "version" nahi? Ya ki HTML mein aaj bhi aisi hidden tags aur attributes hain jo 99% developers kabhi use nahi karte? Ya ki browsers ne HTML ko itna forgive kiya hua hai ki aapka toota hua code bhi silently "fix" ho jaata hai?
+      </p>
+      <p class="hero-sub">
+        Yeh blog unhi ankahe, misunderstood, aur genuinely surprising truths ke baare mein hai — jo HTML ko sirf ek "markup language" se bahut aage le jaati hain.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">1991</span>
+          <span class="stat-label">HTML ka janam</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Koi fixed version nahi</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">150+</span>
+          <span class="stat-label">HTML elements exist karte hain</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">~30</span>
+          <span class="stat-label">Commonly jaane jaate hain</span>
+        </div>
+      </div>
+      <div class="scroll-cue">
+        <span>Scroll kar aage padhne ke liye</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRUTH: HTML is NOT a Programming Language ─── -->
+  <section class="section section-alt" id="truth">
+    <div class="container">
+      <div class="section-label">01 — The Big Misconception</div>
+      <h2 class="section-title">HTML ek programming language <span class="strike">nahi hai</span> — aur yahi uski taaqat hai</h2>
+      <div class="two-col">
+        <div class="col-text">
+          <p>Duniya bhar mein log HTML ko "programming language" kehte hain — aur phir ek zor ki debate shuru ho jaati hai. Lekin actually yeh ek <strong>HyperText Markup Language</strong> hai — isका kaam sirf content ko <em>describe</em> karna hai, na execute karna.</p>
+          <p>Yeh ek declarative language hai. Aap browser ko batate ho "yeh ek heading hai", "yeh ek paragraph hai", "yeh ek image hai" — aur browser decide karta hai kaise render karna hai. Koi logic nahi, koi loops nahi, koi conditions nahi.</p>
+          <p>Lekin yahi iske saath ajeeb baat bhi hai — HTML ka "not being a programming language" hona use web ka sabse important building block banata hai. Kyunki yeh universally understandable hai, screen readers se le ke search engines tak — sab isko parse kar sakte hain.</p>
+          <blockquote class="pullquote">
+            "HTML is the skeleton of the web. JavaScript is the muscles. CSS is the skin. Lekin bina skeleton ke baaki kuch bhi kaam nahi karta."
+          </blockquote>
+        </div>
+        <div class="col-code">
+          <div class="code-block">
+            <div class="code-header">❌ Yeh programming nahi hai...</div>
+            <pre><code><span class="tag">&lt;h1&gt;</span>Hello World<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;p&gt;</span>Yeh sirf ek paragraph hai.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;button&gt;</span>Click me<span class="tag">&lt;/button&gt;</span></code></pre>
+          </div>
+          <div class="code-block mt">
+            <div class="code-header">✅ Yeh kya actually karta hai...</div>
+            <pre><code><span class="comment">/* Browser ko signal deta hai:
+   - Yeh most important text hai
+   - Yeh document context hai
+   - Yeh interactive element hai
+   Bina kisi CSS ya JS ke */</span></code></pre>
+          </div>
+          <div class="fact-box">
+            <span class="fact-icon">💡</span>
+            <p>Ek HTML document bina kisi CSS ya JS ke bhi <strong>fully functional</strong> hota hai — links, forms, buttons sab kaam karte hain. Yeh web ka original design tha.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LIVING STANDARD ─── -->
+  <section class="section" id="living">
+    <div class="container">
+      <div class="section-label">02 — The Living Standard</div>
+      <h2 class="section-title">HTML5 nahi — sirf <em>HTML</em> hai. Aur yeh "versions" nahi release karta</h2>
+      <div class="timeline-intro">
+        <p>Bahut log kehte hain "HTML5 use karo" — lekin technically, 2019 ke baad se W3C aur WHATWG ne agree kiya hai ki sirf ek hi HTML specification exist karti hai — aur use <strong>HTML Living Standard</strong> kehte hain. Koi "HTML6" nahi aayega — bas features add hote rehte hain.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1991</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>HTML 1.0</h4>
+            <p>Tim Berners-Lee ne banaya. Sirf 18 tags. Koi CSS nahi, koi JS nahi. Hyperlinks tha bas.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1995</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>HTML 2.0</h4>
+            <p>Forms introduce hue. Ab user input possible tha. Internet banking ki neev rakhi gayi.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1997</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h4>HTML 3.2 / 4.0</h4>
+            <p>Tables aaye (aur logo ne sab layout tables se banaya — jo ek mistake thi). Stylesheets ka concept aaya.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1998–2008</div>
+          <div class="tl-dot tl-dark"></div>
+          <div class="tl-content">
+            <h4>XHTML ka dark era</h4>
+            <p>W3C ne XHTML banaya — HTML ka strict XML version. Ek bhi error aur poora page crash. Bahut zulm tha developers ke liye. Aakhirkaar fail ho gaya.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2008–2014</div>
+          <div class="tl-dot tl-accent"></div>
+          <div class="tl-content">
+            <h4>HTML5 ki revolution</h4>
+            <p>Canvas, video, audio, semantic elements, Web Storage, Web Workers — ye sab HTML5 ne diye. Web app banega ka dream sach hua.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2019 → ∞</div>
+          <div class="tl-dot tl-glow"></div>
+          <div class="tl-content">
+            <h4>HTML Living Standard</h4>
+            <p>WHATWG (Apple, Mozilla, Google, Microsoft) ne W3C ke saath mill ke decide kiya: ek hi spec, continuously updated. Ab "HTML5" officially deprecated term hai.</p>
+          </div>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <h3>🔥 Ye cheez almost koi nahi jaanta</h3>
+        <p>WHATWG ka HTML specification document ek single, enormous, living HTML page hai jise aap <strong>html.spec.whatwg.org</strong> pe dekh sakte ho. Yeh 1 million+ words ka document hai — arguably duniya ka sabse important HTML page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HIDDEN TAGS ─── -->
+  <section class="section section-alt" id="hidden">
+    <div class="container">
+      <div class="section-label">03 — Hidden Gems</div>
+      <h2 class="section-title">Woh HTML tags jo exist karte hain lekin log jaante hi nahi</h2>
+      <p class="section-intro">Har developer ko div, span, h1, p, a pata hain. Lekin HTML mein aise tags hain jo JavaScript ki zaroorat hi khatam kar dete hain — agar aapko pata ho.</p>
+
+      <div class="cards-grid">
+
+        <div class="card card-featured">
+          <div class="card-tag">&lt;details&gt; + &lt;summary&gt;</div>
+          <h3>Pure HTML Accordion</h3>
+          <p>Koi JavaScript nahi, koi event listener nahi. Yeh do tags mil ke ek fully functional accordion banate hain. Click karo, content expand ho jaata hai.</p>
+          <div class="code-block sm">
+            <pre><code><span class="tag">&lt;details&gt;</span>
+  <span class="tag">&lt;summary&gt;</span>Yahan click karo<span class="tag">&lt;/summary&gt;</span>
+  <span class="attr">Yeh content chupaaya hua tha!</span>
+<span class="tag">&lt;/details&gt;</span></code></pre>
+          </div>
+          <div class="demo-area">
+            <details>
+              <summary>HTML ka secret accordion — click karo!</summary>
+              <p style="margin-top:0.75rem; color: var(--text-muted); font-family: var(--font-body);">Dekha? Koi JavaScript nahi lagaa! Yeh native HTML hai.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">&lt;dialog&gt;</div>
+          <h3>Native Modal</h3>
+          <p>Browser-native modal dialog. <code>.showModal()</code> se open hota hai. Thoda si JS chahiye lekin koi CSS framework nahi.</p>
+          <div class="code-block sm">
+            <pre><code><span class="tag">&lt;dialog</span> <span class="attr">id</span>=<span class="val">"myDialog"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Main ek native modal hoon!<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"this
+   .closest('dialog').close()"</span><span class="tag">&gt;</span>
+    Band karo
+  <span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/dialog&gt;</span></code></pre>
+          </div>
+          <p class="card-note">✅ Iske paas built-in <code>::backdrop</code> pseudo-element hai, ESC se close hota hai, aur focus trap bhi automatic hai.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">&lt;template&gt;</div>
+          <h3>Invisible DOM Container</h3>
+          <p>Yeh tag render nahi hota, execute nahi hota, koi scripts run nahi karta — tab tak jab tak JavaScript isse clone na kare. Web Components ka base hai.</p>
+          <div class="code-block sm">
+            <pre><code><span class="tag">&lt;template</span> <span class="attr">id</span>=<span class="val">"card-tpl"</span><span class="tag">&gt;</span>
+  <span class="comment">&lt;!-- Invisible rehta hai --&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"card"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h3&gt;&lt;/h3&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/template&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">&lt;datalist&gt;</div>
+          <h3>Native Autocomplete</h3>
+          <p>Input field mein native autocomplete suggestions. No library needed. <code>&lt;select&gt;</code> aur <code>&lt;input&gt;</code> ka perfect combination.</p>
+          <div class="code-block sm">
+            <pre><code><span class="tag">&lt;input</span> <span class="attr">list</span>=<span class="val">"fruits"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;datalist</span> <span class="attr">id</span>=<span class="val">"fruits"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"Mango"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"Apple"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="val">"Banana"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/datalist&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">&lt;output&gt;</div>
+          <h3>Calculation Result Display</h3>
+          <p>Forms mein calculations ka result dikhane ke liye specifically designed tag. Screen readers ise automatically announce karte hain jab value change hoti hai.</p>
+          <div class="code-block sm">
+            <pre><code><span class="tag">&lt;form</span> <span class="attr">oninput</span>=<span class="val">"r.value=+a.value + +b.value"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"a"</span> <span class="attr">type</span>=<span class="val">"number"</span><span class="tag">&gt;</span> +
+  <span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"b"</span> <span class="attr">type</span>=<span class="val">"number"</span><span class="tag">&gt;</span> =
+  <span class="tag">&lt;output</span> <span class="attr">id</span>=<span class="val">"r"</span> <span class="attr">for</span>=<span class="val">"a b"</span><span class="tag">&gt;&lt;/output&gt;</span>
+<span class="tag">&lt;/form&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">&lt;picture&gt;</div>
+          <h3>Responsive Images Done Right</h3>
+          <p>Sirf <code>&lt;img&gt;</code> se zyada powerful. Alag-alag screen sizes ke liye alag images serve karo — bina JS ke. WebP, AVIF, fallback sab handle karta hai.</p>
+          <div class="code-block sm">
+            <pre><code><span class="tag">&lt;picture&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">srcset</span>=<span class="val">"img.avif"</span>
+          <span class="attr">type</span>=<span class="val">"image/avif"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">srcset</span>=<span class="val">"img.webp"</span>
+          <span class="attr">type</span>=<span class="val">"image/webp"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"img.jpg"</span>
+       <span class="attr">alt</span>=<span class="val">"Fallback"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/picture&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">&lt;meter&gt; + &lt;progress&gt;</div>
+          <h3>Native Data Bars</h3>
+          <p><code>&lt;progress&gt;</code> loading ke liye, <code>&lt;meter&gt;</code> gauges ke liye. Dono ka styling CSS se hota hai, JS sirf value update karta hai.</p>
+          <div class="demo-area">
+            <label style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted)">Battery Level:</label>
+            <meter value="0.7" min="0" max="1" low="0.2" high="0.8" optimum="1" style="width:100%; margin-top:0.5rem;"></meter>
+            <label style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); margin-top:0.75rem; display:block">Loading:</label>
+            <progress value="65" max="100" style="width:100%; margin-top:0.5rem;"></progress>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">&lt;abbr&gt; + &lt;dfn&gt;</div>
+          <h3>Semantic Definitions</h3>
+          <p>Abbreviations aur definitions ke liye dedicated tags. <abbr title="HyperText Markup Language">HTML</abbr> jaisa — hover karo aur full form dikhega. SEO aur accessibility dono ke liye important.</p>
+          <div class="code-block sm">
+            <pre><code><span class="tag">&lt;abbr</span> <span class="attr">title</span>=<span class="val">"HyperText Markup Language"</span><span class="tag">&gt;</span>
+  HTML
+<span class="tag">&lt;/abbr&gt;</span>
+<span class="comment">&lt;!-- Hover karoge toh tooltip aayega --&gt;</span></code></pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ATTRIBUTES ─── -->
+  <section class="section" id="attributes">
+    <div class="container">
+      <div class="section-label">04 — Power Attributes</div>
+      <h2 class="section-title">Woh HTML attributes jo JavaScript ki jagah le sakte hain</h2>
+      <p class="section-intro">HTML attributes sirf <code>class</code>, <code>id</code>, aur <code>href</code> nahi hain. Kuch aise bhi hain jo poore features deliver karte hain — bina ek line JS ke.</p>
+
+      <div class="attr-list">
+
+        <div class="attr-item">
+          <div class="attr-name">contenteditable</div>
+          <div class="attr-desc">
+            <p>Kisi bhi HTML element ko editable bana do — bina kisi input field ke. Browser built-in undo/redo bhi support karta hai.</p>
+            <div class="demo-area">
+              <div contenteditable="true" class="editable-demo">👆 Yahan click karo aur type karo — main edit ho sakta hoon!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-item">
+          <div class="attr-name">popover</div>
+          <div class="attr-desc">
+            <p>2023 mein officially HTML spec mein aaya. Zero JS mein popovers banao. Sirf ek attribute aur ek button.</p>
+            <div class="code-block sm">
+              <pre><code><span class="tag">&lt;button</span> <span class="attr">popovertarget</span>=<span class="val">"pop1"</span><span class="tag">&gt;</span>Open Popover<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="val">"pop1"</span> <span class="attr">popover</span><span class="tag">&gt;</span>
+  Yeh ek native popover hai!
+<span class="tag">&lt;/div&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-item">
+          <div class="attr-name">loading="lazy"</div>
+          <div class="attr-desc">
+            <p>Images aur iframes ke liye native lazy loading. Koi IntersectionObserver nahi, koi library nahi. Ek attribute aur performance 10x better.</p>
+            <div class="code-block sm">
+              <pre><code><span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"heavy-image.jpg"</span>
+     <span class="attr">loading</span>=<span class="val">"lazy"</span>
+     <span class="attr">alt</span>=<span class="val">"Load hogi jab viewport mein aaye"</span><span class="tag">&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-item">
+          <div class="attr-name">inert</div>
+          <div class="attr-desc">
+            <p>Ek poore section ko "disable" karo — click nahi, tab focus nahi, screen reader nahi, kuch nahi. Modal ke peeche ka content ke liye perfect.</p>
+            <div class="code-block sm">
+              <pre><code><span class="tag">&lt;div</span> <span class="attr">inert</span><span class="tag">&gt;</span>
+  <span class="comment">&lt;!-- Yeh sab kuch completely dead hai
+       keyboard aur mouse dono ke liye --&gt;</span>
+  <span class="tag">&lt;button&gt;</span>Click nahi hoga<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-item">
+          <div class="attr-name">translate="no"</div>
+          <div class="attr-desc">
+            <p>Browser aur Google Translate ko batao ki yeh text translate na karo. Brand names, code snippets, addresses ke liye critical.</p>
+            <div class="code-block sm">
+              <pre><code><span class="tag">&lt;span</span> <span class="attr">translate</span>=<span class="val">"no"</span><span class="tag">&gt;</span>
+  HyperText Markup Language
+<span class="tag">&lt;/span&gt;</span>
+<span class="comment">&lt;!-- Kisi bhi language mein translate 
+     nahi hoga yeh text --&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-item">
+          <div class="attr-name">autocomplete tokens</div>
+          <div class="attr-desc">
+            <p><code>autocomplete</code> sirf "on/off" nahi hai — iske paas 30+ tokens hain: <code>new-password</code>, <code>one-time-code</code>, <code>cc-number</code>, <code>bday</code> etc. Password managers inhi se forms ko samajhte hain.</p>
+            <div class="code-block sm">
+              <pre><code><span class="tag">&lt;input</span> <span class="attr">autocomplete</span>=<span class="val">"one-time-code"</span><span class="tag">&gt;</span>
+<span class="comment">&lt;!-- OTP auto-fill ho jaata hai SMS se
+     Apple/Android pe automatically --&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-item">
+          <div class="attr-name">data-* attributes</div>
+          <div class="attr-desc">
+            <p>Custom data store karo HTML elements pe — CSS aur JS dono ke saath access karo. localStorage se bahut better jab data DOM ke saath tied ho.</p>
+            <div class="code-block sm">
+              <pre><code><span class="tag">&lt;div</span> <span class="attr">data-user-id</span>=<span class="val">"42"</span>
+     <span class="attr">data-role</span>=<span class="val">"admin"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+<span class="comment">// CSS mein:</span>
+<span class="val">[data-role="admin"]</span> { border: 2px solid gold; }
+<span class="comment">// JS mein:</span>
+<span class="attr">el.dataset.userId</span> <span class="comment">// "42"</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-item">
+          <div class="attr-name">inputmode</div>
+          <div class="attr-desc">
+            <p>Mobile keyboard ka type control karo bina <code>type</code> change kiye. <code>inputmode="numeric"</code> se number keyboard aata hai lekin field string le sakta hai — PINs ke liye perfect.</p>
+            <div class="code-block sm">
+              <pre><code><span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span>
+       <span class="attr">inputmode</span>=<span class="val">"numeric"</span>
+       <span class="attr">pattern</span>=<span class="val">"[0-9]{4}"</span>
+       <span class="attr">placeholder</span>=<span class="val">"Enter PIN"</span><span class="tag">&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INPUT TYPES ─── -->
+  <section class="section section-alt" id="inputs">
+    <div class="container">
+      <div class="section-label">05 — Input Types</div>
+      <h2 class="section-title">HTML inputs ke woh types jo aapne kabhi nahi dekhe</h2>
+      <p class="section-intro">Zyaadatar developers sirf <code>text</code>, <code>password</code>, <code>email</code>, aur <code>submit</code> jaante hain. Lekin HTML Living Standard mein <strong>22+ input types</strong> hain — aur inme se kai apne-aap complex UI banate hain.</p>
+      <div class="inputs-grid">
+        <div class="input-demo">
+          <label>color</label>
+          <input type="color" value="#ff4d4d">
+          <span class="input-note">Native color picker — no library!</span>
+        </div>
+        <div class="input-demo">
+          <label>range</label>
+          <input type="range" min="0" max="100" value="60">
+          <span class="input-note">Slider with min/max/step</span>
+        </div>
+        <div class="input-demo">
+          <label>date</label>
+          <input type="date">
+          <span class="input-note">Native date picker — platform-native UI</span>
+        </div>
+        <div class="input-demo">
+          <label>datetime-local</label>
+          <input type="datetime-local">
+          <span class="input-note">Date + Time combined</span>
+        </div>
+        <div class="input-demo">
+          <label>week</label>
+          <input type="week">
+          <span class="input-note">ISO week picker — scheduling apps ke liye</span>
+        </div>
+        <div class="input-demo">
+          <label>month</label>
+          <input type="month">
+          <span class="input-note">Credit card expiry ke liye perfect</span>
+        </div>
+        <div class="input-demo">
+          <label>search</label>
+          <input type="search" placeholder="Search...">
+          <span class="input-note">Alag styling + clear button built-in</span>
+        </div>
+        <div class="input-demo">
+          <label>tel</label>
+          <input type="tel" placeholder="+91 98765 43210">
+          <span class="input-note">Mobile pe phone keypad open karta hai</span>
+        </div>
+      </div>
+      <div class="highlight-box mt">
+        <h3>🤯 Ye almost koi nahi jaanta: &lt;input type="image"&gt;</h3>
+        <p>Yeh ek submit button hota hai jo ek image ki tarah dikhta hai — aur jab click karo toh coordinates bhi form data mein send hoti hain (<code>x</code> aur <code>y</code>). Image maps ke ek alternative ke taur pe design hua tha — 1990s era ka hidden gem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUIRKS MODE ─── -->
+  <section class="section" id="quirks">
+    <div class="container">
+      <div class="section-label">06 — Browser Secrets</div>
+      <h2 class="section-title">Quirks Mode: Jab browser aapka toota code silently "fix" karta hai</h2>
+      <div class="two-col">
+        <div class="col-text">
+          <p>Jab browser ek HTML page load karta hai, toh sabse pehla kaam hota hai — decide karna ki kaunsa "mode" use karna hai render karne ke liye.</p>
+
+          <div class="mode-cards">
+            <div class="mode-card mode-quirks">
+              <h4>⚠️ Quirks Mode</h4>
+              <p>Jab DOCTYPE nahi hota ya purana/galat DOCTYPE hota hai. Browser purane Netscape/IE ke broken behaviors ko simulate karta hai. CSS box model alag hota hai, tables behave differently karte hain.</p>
+            </div>
+            <div class="mode-card mode-limited">
+              <h4>🔶 Limited Quirks Mode</h4>
+              <p>HTML 4 ke kuch DOCTYPEs pe. Mostly standards mode jaisa, lekin kuch edge cases pe quirky behavior.</p>
+            </div>
+            <div class="mode-card mode-standards">
+              <h4>✅ Standards Mode</h4>
+              <p><code>&lt;!DOCTYPE html&gt;</code> se activate hota hai. Modern, predictable rendering. Yeh woh mode hai jisme aap chahte ho ki aapka page render ho.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-code">
+          <div class="fact-box">
+            <span class="fact-icon">🔍</span>
+            <h4>HTML Parsing Ka Ajeeb Sach</h4>
+            <p>HTML parser duniya ka sabse <strong>forgiving</strong> parser hai. Yeh syntax errors ko silently fix karta hai:</p>
+          </div>
+          <div class="code-block mt">
+            <div class="code-header">Aap likhte ho yeh...</div>
+            <pre><code><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Galat jagah!<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/table&gt;</span></code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-header">Browser DOM mein yeh banta hai...</div>
+            <pre><code><span class="tag">&lt;p&gt;</span>Galat jagah!<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;table&gt;&lt;/table&gt;</span>
+<span class="comment">&lt;!-- P tag automatically table se
+     bahar nikal diya jaata hai! --&gt;</span></code></pre>
+          </div>
+          <div class="fact-box">
+            <span class="fact-icon">💀</span>
+            <p>Browser ek single invalid closing tag <code>&lt;/br&gt;</code> ko silently ignore karta hai aur ise <code>&lt;br&gt;</code> maan leta hai. Yahi wajah hai ki HTML bohot forgiving lagta hai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SEMANTIC HTML ─── -->
+  <section class="section section-alt" id="semantic">
+    <div class="container">
+      <div class="section-label">07 — Semantic Depth</div>
+      <h2 class="section-title">Semantic HTML sirf SEO ke liye nahi hai — yeh billions of people ke liye hai</h2>
+      <p class="section-intro">Duniya mein <strong>1.3 billion se zyada logon ko</strong> kisi na kisi form ki disability hai. Jab aap semantic HTML use karte ho, toh screen readers, braille displays, aur voice assistants sab ko sahi context milta hai — sab JS aur ARIA se pehle.</p>
+
+      <div class="semantic-grid">
+        <div class="sem-item">
+          <div class="sem-tag">&lt;main&gt;</div>
+          <p>Page ka primary content — screen readers isko seedha jump kar sakte hain. Ek page pe sirf ek <code>&lt;main&gt;</code> hona chahiye.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;nav&gt;</div>
+          <p>Navigation links ka group. Multiple nav elements allowed hain agar alag purpose ho. Screen readers inhe separate karte hain.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;article&gt;</div>
+          <p>Self-contained content jo independently distribute ho sake. Blog posts, news articles, forum posts — yeh sab article hain.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;section&gt;</div>
+          <p>Thematically grouped content. Har section ka apna heading hona chahiye. div se better — koi semantic meaning hai.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;aside&gt;</div>
+          <p>Tangentially related content — sidebars, pull quotes, advertisements. Main content ka part nahi, lekin related hai.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;figure&gt; + &lt;figcaption&gt;</div>
+          <p>Images, diagrams, code snippets ke liye. Caption ko image se semantically link karta hai — not just visually.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;time&gt;</div>
+          <p>Dates aur times ke liye. <code>datetime</code> attribute machine-readable format mein value leta hai. Search engines aur calendars ise parse karte hain.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;address&gt;</div>
+          <p>Contact information ke liye — sirf postal address nahi. Email, phone, social media links bhi. Nearest <code>&lt;article&gt;</code> ya <code>&lt;body&gt;</code> ke author ka contact.</p>
+        </div>
+        <div class="sem-item">
+          <div class="sem-tag">&lt;mark&gt;</div>
+          <p>Highlighted / relevant text ke liye — jaise search results mein matching words. Sirf visual highlight nahi, semantic importance hai.</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3>🌐 ARIA se pehle: HTML-first accessibility</h3>
+        <p>Bahut developers seedha ARIA attributes use karte hain (<code>role="button"</code>, <code>aria-label</code>) — lekin ARIA rule #1 hai: <strong>"Agar native HTML element available hai, use ARIA ki zaroorat nahi."</strong> <code>&lt;button&gt;</code> use karo na ki <code>&lt;div role="button"&gt;</code>. Native elements automatically keyboard accessible, focusable, aur screen reader friendly hote hain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WEB COMPONENTS ─── -->
+  <section class="section" id="webcomp">
+    <div class="container">
+      <div class="section-label">08 — The Future (Jo Pehle Se Hai)</div>
+      <h2 class="section-title">Web Components: HTML ke andar apne custom tags banao</h2>
+      <div class="two-col">
+        <div class="col-text">
+          <p>Bahut log nahi jaante ki aap apne <strong>khud ke HTML tags</strong> define kar sakte ho — bina kisi framework ke. React, Vue, Angular sab isi concept ke upar bane hain.</p>
+          <p>Web Components teen technologies ka combination hai:</p>
+          <ul class="styled-list">
+            <li><strong>Custom Elements</strong> — Apne tags define karo: <code>&lt;my-button&gt;</code>, <code>&lt;user-card&gt;</code></li>
+            <li><strong>Shadow DOM</strong> — Ek isolated DOM tree jisko baaki page ki CSS affect nahi karti</li>
+            <li><strong>HTML Templates</strong> — <code>&lt;template&gt;</code> aur <code>&lt;slot&gt;</code> se reusable markup</li>
+          </ul>
+          <div class="fact-box">
+            <span class="fact-icon">🚀</span>
+            <p>YouTube, GitHub, aur Google Maps — yeh sab internally Web Components use karte hain. YouTube ka <code>&lt;ytd-app&gt;</code> ek custom element hai jo devtools mein clearly dikh jaata hai.</p>
+          </div>
+        </div>
+        <div class="col-code">
+          <div class="code-block">
+            <div class="code-header">Apna HTML tag banana — ek example</div>
+            <pre><code><span class="comment">// JavaScript</span>
+<span class="attr">class</span> UserCard <span class="attr">extends</span> HTMLElement {
+  <span class="attr">connectedCallback</span>() {
+    <span class="attr">const</span> name = <span class="val">this</span>.getAttribute(<span class="val">'name'</span>);
+    <span class="val">this</span>.innerHTML = <span class="val">`
+      &lt;div class="card"&gt;
+        &lt;h3&gt;${name}&lt;/h3&gt;
+      &lt;/div&gt;
+    `</span>;
+  }
+}
+
+<span class="attr">customElements</span>.define(
+  <span class="val">'user-card'</span>, UserCard
+);
+
+<span class="comment">// Ab HTML mein use karo:</span></code></pre>
+          </div>
+          <div class="code-block">
+            <pre><code><span class="tag">&lt;user-card</span> <span class="attr">name</span>=<span class="val">"Asjad Khan"</span><span class="tag">&gt;
+&lt;/user-card&gt;</span>
+
+<span class="comment">&lt;!-- Aur yeh render karega:
+  ┌─────────────────┐
+  │  Asjad Khan     │
+  └─────────────────┘ --&gt;</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BONUS FACTS ─── -->
+  <section class="section section-dark" id="bonus">
+    <div class="container">
+      <div class="section-label">09 — Mind-Blowing Facts</div>
+      <h2 class="section-title">Kuch aur facts jo aapka dimaag hila denge</h2>
+      <div class="facts-masonry">
+        <div class="fact-card fc-1">
+          <span class="fc-num">01</span>
+          <h4>HTML mein &lt;blink&gt; tha</h4>
+          <p>Ek time tha jab <code>&lt;blink&gt;</code> aur <code>&lt;marquee&gt;</code> valid HTML tags the. <code>&lt;blink&gt;</code> text ko blink karta tha — itna annoying tha ki sab browsers ne eventually support band kar diya. <code>&lt;marquee&gt;</code> abhi bhi kuch browsers mein secretly kaam karta hai!</p>
+        </div>
+        <div class="fact-card fc-2">
+          <span class="fc-num">02</span>
+          <h4>HTML ka pehla website aaj bhi live hai</h4>
+          <p>Tim Berners-Lee ka original 1991 website aaj bhi accessible hai: <strong>info.cern.ch/hypertext/WWW/TheProject.html</strong> — yeh pure HTML hai, koi CSS nahi, koi JS nahi. Aur woh text bilkul wैse hi dikhta hai jaise 30+ saal pehle tha.</p>
+        </div>
+        <div class="fact-card fc-3">
+          <span class="fc-num">03</span>
+          <h4>&lt;head&gt; ke andar &lt;title&gt; optional tha</h4>
+          <p>HTML 4 mein <code>&lt;title&gt;</code> required tha lekin HTML5 mein technically missing ho sakta hai. Browsers ek empty title bar dikhate hain ya URL use karte hain. Par accessibility aur SEO ke liye hamesha include karna chahiye.</p>
+        </div>
+        <div class="fact-card fc-4">
+          <span class="fc-num">04</span>
+          <h4>HTML entities — sirf &amp;amp; nahi</h4>
+          <p>HTML mein 2000+ named entities hain. <code>&amp;copy;</code> (©), <code>&amp;trade;</code> (™), <code>&amp;hellip;</code> (…), <code>&amp;mdash;</code> (—), <code>&amp;nbsp;</code> (non-breaking space) — in sab ka apna purpose hai aur ye screen readers ke liye important hain.</p>
+        </div>
+        <div class="fact-card fc-5">
+          <span class="fc-num">05</span>
+          <h4>&lt;base&gt; — ek forgotten powerful tag</h4>
+          <p><code>&lt;base href="https://example.com/"&gt;</code> — yeh tag page ke saare relative URLs ka base set karta hai. Ek jagah change karo, poore page ke links update ho jaate hain. Lekin sirf ek <code>&lt;base&gt;</code> per page allowed hai.</p>
+        </div>
+        <div class="fact-card fc-6">
+          <span class="fc-num">06</span>
+          <h4>HTML mein built-in spellcheck hai</h4>
+          <p>Kisi bhi element pe <code>spellcheck="true"</code> lagao — browser red underline se spelling errors dikhayega. <code>contenteditable</code> ke saath particularly useful. Word processors jaisi functionality — zero JS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">{ &lt;HTML /&gt; }</div>
+      <p class="footer-text">Yeh blog HTML ki woh duniya explore karta hai jo zyaadatar tutorials mein chhoot jaati hai. Deep dive karo, experiment karo, aur remember karo — HTML sirf tags se kahin zyada hai.</p>
+      <div class="footer-divider"></div>
+      <p class="footer-credit">
+        Researched &amp; Written by <span class="footer-name">Asjad Khan</span>
+      </p>
+      <p class="footer-copy">&copy; 2026 </p>
+    </div>
+  </footer>
+
+</body>
+</html>
